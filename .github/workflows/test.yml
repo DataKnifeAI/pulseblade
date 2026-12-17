@@ -28,4 +28,4 @@ jobs:
     if: always() && needs.test.result == 'success'
     secrets: inherit
     with:
-      gitlab_mirror_path: dk-raas/dkai/pulseblade
+      gitlab_mirror_path: dk-raas/dkai/tools/pulseblade
