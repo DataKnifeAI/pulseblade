@@ -34,17 +34,26 @@ data:
     wake_on = ["findings"]
     mcp_url = "http://127.0.0.1:7170/mcp"
 
+    # Cheap open-weight OpenRouter pins. Triage first; investigate on escalate.
+    [[pilot.tiers]]
+    name = "triage"
+    [[pilot.tiers.endpoints]]
+    kind = "openai_compatible"
+    base_url = "https://openrouter.ai/api/v1"
+    model = "z-ai/glm-5.3-flash"
+    api_key_env = "OPENROUTER_API_KEY"
+
     [[pilot.tiers]]
     name = "investigate"
     [[pilot.tiers.endpoints]]
     kind = "openai_compatible"
     base_url = "https://openrouter.ai/api/v1"
-    model = "anthropic/claude-sonnet-5.5"
+    model = "z-ai/glm-5.3"
     api_key_env = "OPENROUTER_API_KEY"
     [[pilot.tiers.endpoints]]
     kind = "openai_compatible"
     base_url = "https://openrouter.ai/api/v1"
-    model = "anthropic/claude-haiku-5.5"
+    model = "qwen/qwen3.8-27b"
     api_key_env = "OPENROUTER_API_KEY"
 
     [hub]
