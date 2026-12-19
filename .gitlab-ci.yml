@@ -16,14 +16,18 @@ stages:
 
 default:
   timeout: 2h
+  interruptible: false
 
 variables:
   IMAGE_NAME: pulseblade
   DOCKERFILE: deploy/Dockerfile
-  EXTRA_TAG: poc
   BUILD_ARGS: PULSEBLADE_BUILD_ID=$CI_COMMIT_SHA
 
 workflow:
   rules:
     - if: $CI_COMMIT_TAG
+      variables:
+        EXTRA_TAG: ""
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      variables:
+        EXTRA_TAG: poc
