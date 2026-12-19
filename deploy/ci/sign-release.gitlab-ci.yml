@@ -15,10 +15,8 @@ sign-release:
     - kubernetes
   timeout: 2h
   # Same policy as publish: a newer main push must not cancel a release sign.
+  # Stage order (build then sign) pulls catalog publish's image-digest.txt.
   interruptible: false
-  needs:
-    - job: publish
-      artifacts: true
   variables:
     CARGO_HOME: $CI_PROJECT_DIR/.cargo
     KUBERNETES_CPU_REQUEST: "2"
